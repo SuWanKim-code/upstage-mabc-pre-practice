@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "redirects": [{ "source": "/", "destination": "/api-key-guide", "permanent": false }]
+  "redirects": [
+    { "source": "/api-key-guide", "destination": "/#part1", "permanent": false },
+    { "source": "/practice-prompts", "destination": "/#part2", "permanent": false }
+  ]
 }
