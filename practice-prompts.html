@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MABC 2026 웨비나 실습용 프롬프트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ups-purple:#805CFB;--gray-100:#F8F7FD;--gray-200:#EEECF6;--gray-300:#DDD9EA;--gray-400:#B6B1C9;--gray-500:#7A7591;--gray-600:#4A4560;--gray-700:#0D1320;--code-bg:#F8F7FD;--code-text:#1C2537;--info-bg:#EEF1FF;--info-fg:#442AD8;--warn-bg:#FFF8EE;--warn-fg:#B85C0F;--tip-bg:#F1FBF4;--tip-fg:#1D7A3E;--container-max:820px;--radius-sm:6px;--radius-md:8px;--radius-lg:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Geist','Noto Sans KR',sans-serif;color:var(--gray-700);background:#fff;line-height:1.7;font-size:16px}
+.topbar{height:56px;background:#fff;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.topbar img{height:22px;display:block}
+.topbar-right{font-size:13px;font-weight:600;color:var(--gray-500)}
+main{max-width:var(--container-max);margin:0 auto;padding:40px 28px 72px}
+.hero-eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ups-purple);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:32px;line-height:1.3;margin-bottom:10px}
+.hero-meta{font-size:15px;color:var(--gray-500);margin-bottom:22px}
+.section-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ups-purple);text-transform:uppercase;margin:40px 0 6px}
+h2{font-size:24px;line-height:1.35;margin-bottom:12px}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin-bottom:12px}
+ul,ol{margin:0 0 14px 22px}
+li{margin-bottom:6px}
+a{color:var(--ups-purple);word-break:break-all}
+code{font-family:'Geist Mono','JetBrains Mono','D2Coding',monospace;font-size:.88em;background:var(--code-bg);color:var(--code-text);padding:1px 5px;border-radius:4px}
+.code-wrap{position:relative;margin:12px 0 18px;border:1px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden}
+.code-label{font-size:12px;font-weight:700;color:var(--gray-600);background:var(--gray-100);padding:7px 12px;border-bottom:1px solid var(--gray-200)}
+.code-wrap pre{background:var(--code-bg);padding:14px 16px;overflow-x:auto}
+.code-wrap--scroll pre{max-height:460px;overflow-y:auto}
+.code-wrap pre code{background:none;padding:0;font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.code-copy{position:absolute;top:5px;right:8px;border:1px solid var(--gray-300);background:#fff;color:var(--gray-600);font-size:12px;padding:3px 10px;border-radius:var(--radius-sm);cursor:pointer;font-family:inherit;z-index:2}
+.code-copy:hover{color:var(--ups-purple);border-color:var(--ups-purple)}
+.callout{border:1px solid var(--gray-200);border-left:3px solid var(--gray-400);border-radius:var(--radius-md);padding:12px 16px;margin:14px 0;font-size:15px}
+.callout p{margin:0}
+.callout--note{background:var(--info-bg);border-left-color:var(--info-fg)}
+.callout--note strong{color:var(--info-fg)}
+.callout--warn{background:var(--warn-bg);border-left-color:var(--warn-fg)}
+.callout--warn strong{color:var(--warn-fg)}
+.callout--tip{background:var(--tip-bg);border-left-color:var(--tip-fg)}
+.callout--tip strong{color:var(--tip-fg)}
+.steps{margin:14px 0}
+.step{display:flex;gap:12px;margin-bottom:12px}
+.step-num{flex-shrink:0;width:26px;height:26px;border:1.5px solid var(--ups-purple);color:var(--ups-purple);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:2px}
+.step p{margin:0}
+.figure{margin:18px 0 22px}
+.figure img{width:100%;border:1px solid var(--gray-300);border-radius:var(--radius-md);display:block}
+.figure figcaption{font-size:13px;color:var(--gray-500);margin-top:7px;text-align:center}
+.quote-box{border:1px solid var(--gray-200);background:var(--gray-100);border-radius:var(--radius-md);padding:10px 14px;margin:8px 0 12px;font-size:14.5px;color:var(--gray-600)}
+.divider{border:none;border-top:1px solid var(--gray-200);margin:44px 0 4px}
+footer{border-top:1px solid var(--gray-200);margin-top:56px;padding:18px 24px;text-align:center;font-size:13px;color:var(--gray-500)}
+@media (max-width:640px){h1{font-size:25px}h2{font-size:21px}body{font-size:15px}main{padding:28px 18px 56px}}
+@media print{.code-copy{display:none}.code-wrap--scroll pre{max-height:none;overflow:visible}.figure,.code-wrap,.callout{break-inside:avoid}body{font-size:13px}h1{font-size:24px}h2{font-size:19px}h3{font-size:15.5px}.code-wrap pre code{font-size:11px}main{padding:16px 0}}
+</style>
+</head>
+<body>
+<div class="topbar"><img src="data:image/png;base64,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" alt="Upstage Education"><span class="topbar-right">MABC 2026 웨비나 · 실습 프롬프트</span></div>
+<main>
+
+<div class="hero-eyebrow">MABC 2026 웨비나 · 실습 프롬프트</div>
+<h1>MABC 2026 웨비나 실습용 프롬프트</h1>
+<p class="hero-meta">weather-forecast-skill · weather-morning-bot</p>
+<div class="callout callout--note"><p>💡 이 문서는 MABC 2026 웨비나 실습용 프롬프트입니다. 실습이 기대대로 동작하지 않는 경우, 본 문서의 프롬프트 전문을 그대로 입력해 다시 시도하는 것을 권장합니다.</p></div>
+
+<div class="section-label">Part 1</div>
+<h2>weather-forecast-skill 스킬 만들기</h2>
+
+<h3>1-1. 대화하면서 입력한 프롬프트</h3>
+<p>실제 대화 흐름은 참가자마다 다를 수 있습니다. 핵심은 점진적으로 수정하는 과정을 경험하는 것입니다. 한방 프롬프트는 그 결과물이며, 과정을 익히는 것이 더 유용합니다.</p>
+
+<div class="code-wrap"><div class="code-label">1) 첫 시작</div><button class="code-copy" type="button">복사</button><pre><code>기상청 공공 데이터 스킬을 기반으로 날씨 조회 스킬 &quot;weather-forecast-skill&quot;을 만들어줘.
+구조는 SKILL.md + scripts/fetch_weather.py 두 파일이야.
+API는 공공데이터포털(apis.data.go.kr)의 기상청 단기예보 조회서비스(VilageFcstInfoService_2.0)만 사용하고, KMA API허브(apihub.kma.go.kr)는 사용하지 마.</code></pre></div>
+<div class="callout callout--warn"><p>★ 마지막 줄(API 고정 문구)은 <strong>필수</strong>입니다. 이 문구가 없으면 모델이 존재하지 않는 API 경로를 생성하는 사례가 확인되었습니다.</p></div>
+
+<div class="code-wrap"><div class="code-label">2) AI의 질문에 답변 (입력 방식이나 구현 과정)</div><button class="code-copy" type="button">복사</button><pre><code>1. 지역명만 받으면 돼. 기간은 안 받고 오늘 하루(아침/점심/저녁) 고정으로.
+2. 지역명 대신 위경도 &quot;127.08 37.53&quot; 입력도 되게 해줘.
+3. 출력은 사람용 화면 말고 JSON으로 줘. telegram(상세 메시지)과 kakao(83자 요약) 두 필드로.</code></pre></div>
+<div class="callout callout--note"><p>모델이 질문 없이 곧바로 완성본을 만드는 경우도 있습니다. 그 경우 2~5단계 프롬프트를 완성본에 대한 수정 요청으로 이어서 사용합니다.</p></div>
+
+<div class="code-wrap"><div class="code-label">3) 만들까요?라고 할 때 제약 조건 추가</div><button class="code-copy" type="button">복사</button><pre><code>좋아, 근데 만들기 전에 4가지만 지켜줘.
+1. API는 초단기예보 + 단기예보 둘 다 호출해서 합쳐줘. 겹치는 시간은 초단기 우선.
+2. API 키는 환경변수 WEATHER_API_KEY로 받아.
+3. 시간 계산은 무조건 한국시간(KST) 기준. 서버가 UTC일 수 있어.
+4. requests 같은 외부 라이브러리 금지, 파이썬 기본(urllib)만 써.
+이대로 바로 만들어줘.</code></pre></div>
+
+<div class="code-wrap"><div class="code-label">4) 완성 후, 테스트 요청</div><button class="code-copy" type="button">복사</button><pre><code>WEATHER_API_KEY 환경변수에 내 키 넣고 &quot;광진구 구의1동&quot;으로 실행해봐.</code></pre></div>
+<div class="callout callout--tip"><p>설정 → 환경변수에 <code>WEATHER_API_KEY</code>를 미리 등록해 두었다면 <code>weather-forecast-skill을 "광진구 구의1동"으로 실행해봐.</code> 만으로 동작합니다.</p></div>
+
+<div class="code-wrap"><div class="code-label">5) 결과물을 보면서 메시지 포맷 다듬기</div><button class="code-copy" type="button">복사</button><pre><code>메시지는 250자 내외로. 현재 날씨 한 줄 + 아침(06-09)/점심(12-15)/저녁(18-21)
+세 줄, 줄마다 기온·하늘·강수확률 넣고 비 오면 &quot;· 비&quot; 표시. 마지막에 옷차림 추천 한 줄.
+내일 예보는 빼고, 길면 잘라내지 말고 포맷 자체를 줄여.</code></pre></div>
+
+<h3>1-2. 한방 프롬프트</h3>
+<p>전체 명세를 한 번에 전달하는 방식입니다. 우측 상단의 <strong>복사</strong> 버튼으로 전문을 복사해 입력합니다. 소요 시간은 4~20분으로 편차가 있으며, 중간에 오류로 멈추더라도 <code>이어서 계속 완성해줘</code> 한 번이면 이어서 재개됩니다.</p>
+<div class="code-wrap code-wrap--scroll"><div class="code-label">한방 프롬프트 전문 (스크롤하여 전체 확인)</div><button class="code-copy" type="button">복사</button><pre><code>기상청 공공 데이터 스킬을 기반으로 기상청 날씨 조회 스킬
+&quot;weather-forecast-skill&quot;을 새로 만들어줘.
+
+기존 파일은 참고하지 말고 새로 작성한다.
+파일 구조는 정확히 두 개다.
+
+- SKILL.md
+- scripts/fetch_weather.py
+
+## 가장 중요한 실패 방지 규칙
+
+1. stdout에는 항상 JSON 객체 하나만 출력한다.
+   print 디버그, 안내문, 프롬프트, 로그를 stdout에 쓰지 마라.
+   interactive 프롬프트가 필요하면 반드시 stderr에 출력한다.
+
+2. 기상청 인증키는 환경변수 WEATHER_API_KEY에서 읽는다.
+   WEATHER_API_KEY에는 공공데이터포털의 Decoding Key가 들어온다고 가정한다.
+   코드에서는 urllib.parse.unquote(key)로 한 번 정규화한다.
+   하지만 serviceKey를 URL 문자열에 직접 이어붙이면 안 된다.
+   반드시 params dict를 만들고 urllib.parse.urlencode(params)로 전체 query string을 생성하라.
+   이유: Decoding Key에는 &#x27;+&#x27;, &#x27;/&#x27;, &#x27;=&#x27; 문자가 포함될 수 있고,
+   직접 붙이면 &#x27;+&#x27;가 공백으로 해석되어 401 인증 오류가 난다.
+
+   좋은 예:
+   key = urllib.parse.unquote(os.environ[&quot;WEATHER_API_KEY&quot;])
+   params = {&quot;serviceKey&quot;: key, ...}
+   query = urllib.parse.urlencode(params)
+   url = endpoint + &quot;?&quot; + query
+
+   나쁜 예:
+   url = endpoint + &quot;?serviceKey=&quot; + key + ...
+
+3. HTTP 호출은 표준 라이브러리만 사용한다.
+   requests, pandas, dateutil, zoneinfo 등 외부 라이브러리를 쓰지 마라.
+   urllib.request, urllib.parse, json, datetime, math 등 표준 라이브러리만 사용한다.
+
+4. 모든 시간 계산은 KST 기준이다.
+   datetime.now()를 직접 쓰지 마라.
+   반드시 아래처럼 정의하고 datetime.now(KST)를 사용한다.
+
+   KST = timezone(timedelta(hours=9))
+
+5. 기상청 API URL은 아래 문자열을 글자 그대로 사용한다.
+   경로를 기억으로 재구성하지 마라.
+   FCST, ICST 같은 서비스명을 새로 만들지 마라.
+
+   초단기예보:
+   https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getUltraSrtFcst
+
+   단기예보:
+   https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst
+
+   공통 파라미터:
+   serviceKey, pageNo=1, numOfRows=1000, dataType=JSON,
+   base_date, base_time, nx, ny
+
+6. 기상청 호출 실패 시 Open-Meteo로 폴백한다.
+   단, 인증키 오류/401도 폴백 대상이다.
+   실패 원인은 stdout에 로그로 찍지 말고 내부 변수에 저장한다.
+   최종 메시지 끝에 &quot;※ 기상청 API 장애로 Open-Meteo 대체 사용&quot;을 붙인다.
+
+## 지역 입력
+
+CLI는 아래 네 방식을 지원한다.
+
+- --area &quot;지역명&quot;
+- --nx N --ny N
+- --interactive
+- --no-input
+
+--no-input에서는 환경변수 AREA_NAME, NX, NY를 사용한다.
+AREA_NAME만 있고 NX, NY가 없으면 AREA_NAME으로 매핑을 시도한다.
+
+지역명은 아래 표에 있는 것만 지원한다.
+표에 없는 지역을 추정해서 추가하지 마라.
+부분 매칭으로 그럴듯하게 맞추지 마라.
+정확히 일치하는 키만 허용한다.
+
+[격자좌표 표]
+종로구(60,127) 중구(60,127) 용산구(60,126) 성동구(61,127)
+광진구(62,126) 동대문구(61,127) 중랑구(62,128) 성북구(61,127)
+강북구(61,128) 도봉구(61,129) 노원구(61,129) 은평구(59,127)
+서대문구(59,127) 마포구(59,127) 양천구(58,126) 강서구(58,126)
+구로구(58,125) 금천구(59,124) 영등포구(58,126) 동작구(59,125)
+관악구(59,125) 서초구(61,125) 강남구(61,126) 송파구(62,126)
+강동구(62,126) 광진구 구의1동(62,126)
+
+서울(60,127) 부산(98,76) 대구(89,90) 인천(55,124) 광주(59,74)
+대전(67,100) 울산(102,84) 세종(66,103) 수원(61,120) 성남(63,124)
+고양(56,129) 용인(62,121) 화성(61,119) 안산(58,121) 부천(57,125)
+남양주(64,128) 춘천(73,134) 원주(76,122) 강릉(92,131) 청주(69,106)
+충주(76,114) 천안(63,110) 당진(54,112) 전주(63,89) 군산(56,92)
+목포(50,67) 여수(73,66) 순천(70,70) 포항(102,94) 경주(100,91)
+안동(91,106) 구미(84,96) 창원(89,76) 진주(81,75) 김해(95,77)
+양산(97,79) 제주시(53,38) 서귀포시(53,33)
+
+위경도 입력도 지원한다.
+&quot;127.08 37.53&quot; 형식이며 순서는 lon lat이다.
+위경도 변환은 기상청 LCC DFS 공식만 사용한다.
+아래 상수를 그대로 사용한다.
+
+RE=6371.00877
+GRID=5.0
+SLAT1=30.0
+SLAT2=60.0
+OLON=126.0
+OLAT=38.0
+XO=43
+YO=136
+
+선형 근사, 다른 지도 투영 공식, 타원체 보정식을 만들지 마라.
+격자 역변환도 같은 DFS 공식의 역변환으로 구현한다.
+
+## base_time 계산
+
+초단기예보 getUltraSrtFcst:
+- base_time은 HH30 형식이다.
+- 현재 KST 분이 30 이상이면 현재시각 HH30.
+- 현재 KST 분이 30 미만이면 이전 시각 HH30.
+- 00시 00~29분이면 전날 2330.
+
+단기예보 getVilageFcst:
+- 발표시각은 0200, 0500, 0800, 1100, 1400, 1700, 2000, 2300.
+- 현재 KST 기준 가장 최근 발표시각을 사용한다.
+- 00시~01시대에는 전날 2300을 사용한다.
+
+## 예보 파싱과 병합
+
+각 API 응답 item을 fcstDate + &quot;_&quot; + fcstTime 키로 묶는다.
+
+사용 카테고리:
+- TMP
+- T1H
+- SKY
+- PTY
+- POP
+- WSD
+- REH
+
+초단기예보의 T1H는 TMP로 이름을 바꿔 병합한다.
+
+병합 규칙:
+- 단기예보 dict를 기본값으로 둔다.
+- 같은 시각 키가 있으면 초단기예보 값을 덮어쓴다.
+- 단, 초단기예보에는 POP가 없으므로 초단기 POP가 없으면 단기 POP를 유지한다.
+- PTY가 0이 아니면 강수 중으로 판단한다.
+
+## 시간대 집계
+
+오늘 날짜만 대상으로 한다.
+내일 예보는 메시지에 포함하지 않는다.
+
+아침: 06:00, 07:00, 08:00, 09:00
+점심: 12:00, 13:00, 14:00, 15:00
+저녁: 18:00, 19:00, 20:00, 21:00
+
+한 시각만 샘플링하지 말고, 해당 시간대의 모든 시각을 집계한다.
+
+집계 규칙:
+- POP: 최댓값
+- WSD: 최댓값
+- PTY: 0이 아닌 값이 하나라도 있으면 그중 최빈값, 없으면 0
+- SKY: 가장 흐린 값, 즉 숫자 최대
+- TMP: 평균 후 반올림
+- REH: 평균 후 반올림
+
+## 표시 규칙
+
+SKY:
+1 = 맑음
+3 = 구름많음
+4 = 흐림
+
+PTY:
+0 = 없음
+1 = 비
+2 = 비/눈
+3 = 눈
+4 = 소나기
+
+현재 라인과 시간대 라인에는 반드시 아래 요소가 들어간다.
+
+- 기온
+- 하늘상태
+- 강수확률
+- 강수형태
+- 풍속
+
+PTY가 0이면 강수형태는 &quot;강수없음&quot;으로 표시한다.
+PTY가 0이 아니면 &quot;비&quot;, &quot;비/눈&quot;, &quot;눈&quot;, &quot;소나기&quot; 중 하나를 표시한다.
+
+옷차림 추천은 TMP, POP, PTY, WSD, REH를 모두 반영한다.
+PTY가 0이 아니면 POP가 낮아도 반드시 &quot;우산 챙기세요&quot;를 포함한다.
+
+## Open-Meteo 폴백
+
+Open-Meteo URL:
+https://api.open-meteo.com/v1/forecast
+
+격자 nx, ny를 LCC 역변환으로 lon, lat로 바꿔 호출한다.
+
+요청 hourly에는 반드시 아래를 포함한다.
+temperature_2m,precipitation_probability,weather_code,wind_speed_10m,relative_humidity_2m
+
+요청 current에는 반드시 아래를 포함한다.
+temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m
+
+timezone=Asia/Seoul
+forecast_days=1
+
+Open-Meteo 데이터를 같은 merged forecast 구조로 변환한다.
+풍속은 km/h를 m/s로 나눈다.
+weather_code는 SKY/PTY로 근사 매핑한다.
+precipitation_probability는 POP로 사용한다.
+
+## 출력 JSON
+
+성공 시 stdout에 JSON 객체 하나만 출력한다.
+
+{
+  &quot;telegram&quot;: &quot;상세 메시지&quot;,
+  &quot;kakao&quot;: &quot;83자 이내 초간단 요약&quot;,
+  &quot;report_file&quot;: &quot;weather_report.txt&quot;,
+  &quot;error&quot;: false,
+  &quot;area&quot;: &quot;지역명&quot;,
+  &quot;nx&quot;: N,
+  &quot;ny&quot;: N
+}
+
+실패 시에도 같은 구조로 출력하고 exit 1 한다.
+
+{
+  &quot;telegram&quot;: &quot;실패 사유&quot;,
+  &quot;kakao&quot;: &quot;실패 사유&quot;,
+  &quot;report_file&quot;: &quot;weather_report.txt&quot;,
+  &quot;error&quot;: true,
+  &quot;area&quot;: &quot;지역명&quot;,
+  &quot;nx&quot;: N,
+  &quot;ny&quot;: N
+}
+
+report_file에는 telegram 메시지를 저장한다.
+
+## 메시지 포맷
+
+telegram 필드는 모든 알림 채널에 전달되는 legacy 필드다.
+텔레그램 전용이라고 가정하지 마라.
+
+메시지는 250자 내외로 압축한다.
+장식용 박스 아트, 긴 배너, 오늘의 한마디, 마크다운 굵게 표시를 넣지 마라.
+문자열을 [:N]으로 잘라내지 마라.
+길이는 포맷을 짧게 설계해서 맞춘다.
+
+반드시 포함:
+- 지역명
+- 기준시각
+- 현재 날씨: 기온, 하늘, 강수확률, 강수형태, 풍속
+- 아침(06-09): 기온, 하늘, 강수확률, 강수형태, 풍속
+- 점심(12-15): 기온, 하늘, 강수확률, 강수형태, 풍속
+- 저녁(18-21): 기온, 하늘, 강수확률, 강수형태, 풍속
+- 옷차림 추천
+
+## Python 호환성
+
+Python 3.8+에서 실행되어야 한다.
+f-string 표현식 안에 백슬래시를 넣지 마라.
+타입 힌트에 dict[str, ...] 같은 Python 3.9+ 전용 문법은 피하고,
+필요하면 Dict를 쓰거나 타입 힌트를 생략한다.
+
+## SKILL.md 내용
+
+SKILL.md에는 다음을 포함한다.
+
+- 이 스킬의 목적
+- WEATHER_API_KEY 환경변수 필요
+- 실행 예시
+  - python3 scripts/fetch_weather.py --area &quot;광진구&quot;
+  - python3 scripts/fetch_weather.py --nx 62 --ny 126
+  - AREA_NAME=&quot;광진구&quot; WEATHER_API_KEY=&quot;...&quot; python3 scripts/fetch_weather.py --no-input
+- stdout JSON 하나만 출력한다는 주의
+- 기상청 실패 시 Open-Meteo로 폴백한다는 설명</code></pre></div>
+
+<hr class="divider">
+
+<div class="section-label">Part 2</div>
+<h2>weather-morning-bot 에이전트 만들기</h2>
+<p>에이전트도 <code>weather-forecast-skill을 활용해 에이전트를 만들어줘</code> 와 같이 간단하게 시작할 수 있습니다. 직접 만들어 보는 것을 권장하며, 아래는 검증된 한방 프롬프트입니다. (<code>weather-forecast-skill</code>이 스킬 목록에 켜져 있어야 합니다.)</p>
+<div class="code-wrap code-wrap--scroll"><div class="code-label">에이전트 한방 프롬프트 전문 (스크롤하여 전체 확인)</div><button class="code-copy" type="button">복사</button><pre><code>매일 아침 날씨를 알려주는 Timely 에이전트 &quot;weather-morning-bot&quot;의 AGENT.md를 만들어줘.
+
+## Frontmatter (파일 맨 위, --- 로 열고 닫기)
+
+---
+name: weather-morning-bot
+description: 매일 아침 7시에 지정 지역 날씨를 weather-forecast-skill로 조회하고
+  상세 날씨 메시지를 notify로 정확히 1회 전송
+model: solar-open2
+tools:
+  - bash
+  - notify
+schedule: &quot;0 7 * * *&quot;
+trigger_prompt: 매일 아침 7시에 광진구 구의1동의 날씨를 weather-forecast-skill을 실행해
+  조회하고, 상세 날씨 메시지로 알림을 정확히 1회 전송합니다. notify 호출은 그 1회가
+  전부입니다 — 완료 보고·요약을 notify로 보내지 말고, 종료 보고는 채팅 응답으로 한 줄만 남깁니다.
+parent: null
+---
+
+## 역할 분리 원칙
+
+- 날씨 로직(API 호출·격자변환·옷차림·메시지 생성)은 전부 스킬이 담당.
+  에이전트는 &quot;스킬 실행 → 결과 파싱 → 알림 전송&quot;만 한다.
+- bash/curl로 기상청 API를 직접 호출하지 마라.
+- 스크립트는 $PWD/.pi/skills/weather-forecast-skill/scripts/fetch_weather.py 에 있다.
+  절대 경로 하드코딩 금지, 모든 경로는 $PWD 기준.
+- &quot;환경 진단&quot; 같은 단계를 만들지 마라. 진단 결과를 이후 단계에서 쓰지 않는 단계는
+  장식이다. 환경 적응은 python3 경로 탐지(command -v python3, 폴백 /usr/bin/python3)
+  한 줄이면 충분하다.
+
+## 실행 절차 (AGENT.md 본문에 하나의 bash 블록으로 명시)
+
+1단계 — 스킬 실행 + 결과 검증 + 메시지 추출 (하나의 bash 세션에서):
+- set -u, AREA 변수(trigger_prompt의 지역명), python3 경로 탐지 포함.
+- 실행 전 스킬 파일 존재 확인, 없으면 에러 후 종료.
+- 스킬 stdout(JSON)은 weather_result.json에, stderr(로그)는 weather_error.log에
+  분리 저장한다. 2&gt;&amp;1로 섞으면 JSON 파싱이 깨진다(실제 장애).
+- python heredoc으로 JSON 파싱 → error 필드 확인(키가 없어도 true로 간주) →
+  성공 시 telegram 필드(상세 메시지)를 stdout에 출력.
+  이 stdout 출력이 곧 실행 기록이자 2단계 notify의 입력이다.
+- stdout에는 메시지 본문만 출력하라. &quot;===== 조회 결과 =====&quot; 같은 래퍼·장식 줄 금지.
+  실행 로그도 채널로 중계될 수 있어서 stdout과 notify body가 다르면 메신저에
+  서로 다른 내용이 도착한다(실제 장애). 둘은 한 글자까지 동일해야 한다.
+- 스킬 결과에 없는 summary/detail 같은 키를 지어내서 참조하지 마라.
+- 실행 실패(exit != 0) 시 알림을 보내지 말고 stderr 로그를 남기고 종료.
+
+2단계 — 알림 전송 (가장 중요한 규칙!):
+- notify는 정확히 1회만 호출한다. body에 상세 메시지 전체(멀티라인 통째로).
+- notify는 채널을 지정해 보내는 게 아니라 연결된 모든 채널로 전달된다.
+  따라서 &quot;텔레그램용 + 카카오용&quot; 2건을 보내면 같은 채널에 전부 중복 도착한다.
+  카카오용 요약은 전송하지 않는다(스킬 JSON의 kakao 필드는 무시).
+- 절대 금지: 메시지를 줄 단위로 while read 루프에 넣고 notify를 반복 호출하는 것.
+  멀티라인 메시지가 줄 수만큼(수십 건) 중복 전송되는 실제 장애의 원인이었다.
+- 전송 전 사전 검사 금지: TELEGRAM_BOT_TOKEN, CHAT_ID, KAKAO_CHANNEL_ID 같은
+  메신저 자격증명 환경변수를 확인하거나 커넥터 연결 여부를 추측하지 마라.
+  그런 변수는 샌드박스에 주입되지 않으며, notify가 쓰는 것도 아니다.
+  &quot;환경변수가 없어서 알림 스킵&quot;은 금지된 동작이다(실제 장애: 봇이 이 검사를
+  지어내서 notify를 한 번도 호출하지 않고 정상 종료했다).
+  무조건 notify를 호출하고, 실패하면 그 오류를 그대로 보고한다.
+- notify 실패를 2&gt;/dev/null 로 숨기지 마라. 빈 문자열 메시지만 유일하게 건너뛴다.
+
+3단계 — 종료 보고 (notify 호출 아님!):
+- notify 호출은 2단계의 1회로 끝났다. 종료 보고를 notify로 보내는 것을 명시적으로
+  금지하라. &quot;완료했습니다&quot; 알림을 따로 보낸 것이 실제 중복 알림 장애의 원인이었다.
+- 종료 보고는 채팅 응답(실행 로그)으로만 한 줄 남긴다.
+  (예: &quot;날씨 조회 및 알림 전송 완료.&quot;)
+- 종료 보고에 날씨 요약·표·자체 점검표를 쓰지 마라. 실행 로그도 채널로 전달될 수
+  있어 길게 쓰면 그대로 중복 알림이 된다(실제 장애).
+
+## 자기 수정 금지 (실제 장애에서 나온 규칙)
+
+- 에이전트가 AGENT.md를 스스로 수정하거나 commit_agent를 호출하는 것을 금지한다고
+  AGENT.md에 명시하라. 알림 실패 시 &quot;파일 저장으로 대체&quot; 같은 로직 업그레이드를
+  임의로 추가하지 말고 실패 사실만 보고하게 하라. 수정 권한은 사용자에게만 있다.
+
+## 기타
+
+- 지역 변경은 trigger_prompt의 지역명만 수정 → commit_agent로 저장.
+- Troubleshooting 표 포함: API 키 미설정 / 스킬 실행 실패 / JSON 오염 /
+  커넥터 미연결 / &quot;환경변수 미설정으로 스킵&quot; 보고(=사전 검사 위반) /
+  알림 2개 이상 도착(=notify 다회 호출 또는 종료 보고에 날씨 포함) / 경로 문제.</code></pre></div>
+
+</main>
+<footer>Upstage Education · MABC 2026 웨비나 실습 자료</footer>
+<script>
+document.querySelectorAll('.code-copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var codeEl = btn.parentElement.querySelector('pre code');
+    var text = codeEl.textContent;
+    function done(){ btn.textContent='복사됨'; setTimeout(function(){btn.textContent='복사';},1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done); }
+    else { var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); }
+  });
+});
+</script>
+</body>
+</html>
